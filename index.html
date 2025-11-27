@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>For My Love, Rimsha 💜</title>
+    <link rel="stylesheet" href="style.css">
+    <link
+        href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Outfit:wght@300;500;600&display=swap"
+        rel="stylesheet">
+</head>
+
+<body>
+    <div class="theme-switch-container">
+        <button id="themeBtn" class="theme-btn" onclick="toggleTheme()">
+            <span>❤️</span> Switch Theme
+        </button>
+    </div>
+    <div class="container">
+        <div class="floating-hearts">
+            <span>💜</span><span>🌹</span><span>💜</span><span>🌹</span><span>💜</span><span>🌹</span>
+            <span>💜</span><span>🌹</span><span>💜</span><span>🌹</span><span>💜</span><span>🌹</span>
+        </div>
+
+        <div class="card">
+            <div class="image-container">
+                <img src="assets/Gemini_Generated_Image_e9dy6re9dy6re9dy.png" alt="Usama and Rimsha">
+            </div>
+
+            <h1>I'm So Sorry Rimsha My Love 💔</h1>
+
+            <p class="message">
+                Your Usama is dumb stupid don't leave me i love you till death i wan't you forever my soulmate my
+                lifeline Rimsha...
+            </p>
+
+            <p class="sub-message">
+                Usama Khota is sorry forgive me 🥺🌹
+            </p>
+
+            <button id="forgiveBtn" onclick="makeItRain()">Your Usama is sorry 🥺</button>
+        </div>
+
+        <div class="card">
+            <h2>I Love You Rimsha 🌹</h2>
+            <div class="love-note">
+                <p>
+                    My dearest Rimsha, you mean the world to me. Every moment without your smile feels like an eternity.
+                    I promise to be better, to listen more, and to love you even harder. You are my everything, my lilac
+                    flower in a grey world. 💜
+                </p>
+            </div>
+
+            <h2>Why I Love You</h2>
+            <div class="love-note">
+                <p>✨ Your presence that lights up my day.</p>
+                <p>✨ The way you care for me even when I'm being stupid.</p>
+                <p>✨ Your kindness, your heart,your sould, your everything.</p>
+            </div>
+
+            <h2>My Promise</h2>
+            <div class="love-note">
+                <p>I promise to always cherish you, to hold your hand through everything, and to never let you go. You
+                    are my soulmate, my wife, my forever. i'm sorry for my actions, i'll always be sorry and i can't
+                    live without you.. ik it's hard to forgive me.. pls forgive me ❤️</p>
+            </div>
+        </div>
+    </div>
+
+    <div id="rainContainer" class="rain-container"></div>
+
+    <script>
+        // Theme Switcher Logic
+        const themeBtn = document.getElementById('themeBtn');
+        const html = document.documentElement;
+
+        // Check for saved theme preference
+        const savedTheme = localStorage.getItem('theme') || 'lilac';
+        html.setAttribute('data-theme', savedTheme);
+        updateButtonText(savedTheme);
+
+        function toggleTheme() {
+            const currentTheme = html.getAttribute('data-theme');
+            const newTheme = currentTheme === 'lilac' ? 'red' : 'lilac';
+
+            html.setAttribute('data-theme', newTheme);
+            localStorage.setItem('theme', newTheme);
+            updateButtonText(newTheme);
+        }
+
+        function updateButtonText(theme) {
+            if (theme === 'red') {
+                themeBtn.innerHTML = '<span>💜</span> Switch to Lilac';
+            } else {
+                themeBtn.innerHTML = '<span>❤️</span> Switch to Red';
+            }
+        }
+
+        function makeItRain() {
+            const container = document.getElementById('rainContainer');
+            const items = ['🌹', '💜', '❤️', '🥺', 'I Love You', 'Sorry'];
+
+            // Add theme-specific emojis
+            const currentTheme = html.getAttribute('data-theme');
+            if (currentTheme === 'red') {
+                items.push('💋', '🍷', '🍓');
+            } else {
+                items.push('🍇', '☂️', '🔮');
+            }
+
+            for (let i = 0; i < 30; i++) {
+                const item = document.createElement('div');
+                item.innerText = items[Math.floor(Math.random() * items.length)];
+                item.classList.add('rain-item');
+
+                // Randomize position and animation
+                item.style.left = Math.random() * 100 + 'vw';
+                item.style.animationDuration = (Math.random() * 2 + 2) + 's'; // 2-4 seconds
+                item.style.fontSize = (Math.random() * 1.5 + 1) + 'rem';
+
+                container.appendChild(item);
+
+                // Remove after animation
+                setTimeout(() => {
+                    item.remove();
+                }, 4000);
+            }
+        }
+    </script>
+</body>
+
+</html>
